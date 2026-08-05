@@ -127,7 +127,8 @@ if (checkpath($paths, $installdir) === false) {
 }
 
 // Check for autocompletion in rcfile and amend if not
-foreach ($rcfiles as $rcfile) {
+$autocomplete_rcfiles = array(".bashrc", ".zshrc");
+foreach ($autocomplete_rcfiles as $rcfile) {
   if (file_exists(getenv('HOME') . "/$rcfile") && is_writable(getenv('HOME') . "/$rcfile")){
     if (checkCompletion($rcfile) === true) {
       enableAutoComplete($rcfile);
